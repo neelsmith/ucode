@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ucode — Unicode code charts</title>
+<style>
+:root {
+  --paper: #f8f5ee; --panel: #fffdf8; --ink: #1f1d18; --muted: #6f6a5d; --rule: #d9d3c3;
+  --accent: #b3361c; --accent-ink: #fff; --accent-soft: #f6dcd4;
+  --gL: #fffdf8; --gM: #e4eef7; --gN: #e3f0e0; --gP: #f7efcf; --gS: #ece4f4; --gZ: #ebe8e0; --gC: #e3e0d8;
+  --hatch: #cfc9b8;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --glyph: "Noto Sans", "Segoe UI Symbol", "Apple Symbols", "Arial Unicode MS", "Noto Sans Symbols", "Noto Sans Symbols 2", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #17160f; --panel: #1f1d15; --ink: #ece7d8; --muted: #9b9482; --rule: #3a3729;
+    --accent: #ff7a5c; --accent-ink: #1a0d08; --accent-soft: #4a2418;
+    --gL: #1f1d15; --gM: #1f2b36; --gN: #20301f; --gP: #36301a; --gS: #2c2438; --gZ: #2b2920; --gC: #2a2820;
+    --hatch: #3a3729;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.4 var(--sans); display: flex; flex-direction: column; }
+button, input { font: inherit; color: inherit; }
+a { color: var(--accent); }
+
+header.top { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--panel); flex-wrap: wrap; }
+header.top h1 { font: 600 22px var(--serif); margin: 0; letter-spacing: .01em; }
+header.top h1 small { font: 12px var(--mono); color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+.search { flex: 1 1 320px; display: flex; max-width: 640px; position: relative; }
+.search input { width: 100%; padding: 8px 34px 8px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
+.search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.search .clear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: 0; background: none; cursor: pointer; font-size: 18px; color: var(--muted); padding: 2px 8px; display: none; }
+.search.has-q .clear { display: block; }
+.hint { color: var(--muted); font-size: 12px; }
+.appver { margin-left: auto; font: 11px var(--mono); color: var(--muted); opacity: .65; user-select: all; }
+
+.app { flex: 1; min-height: 0; display: grid; grid-template-columns: 330px 1fr; }
+aside { border-right: 1px solid var(--rule); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--rule); }
+.tabs button { flex: 1; padding: 8px; border: 0; background: none; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.panel { flex: 1; min-height: 0; overflow: auto; }
+.panel[hidden] { display: none; }
+.blockfilter { padding: 8px; position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--rule); z-index: 1; }
+.blockfilter input { width: 100%; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); }
+.plane { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 12px 4px; }
+.blk { display: flex; gap: 10px; width: 100%; text-align: left; padding: 4px 12px; border: 0; background: none; cursor: pointer; border-left: 3px solid transparent; }
+.blk:hover { background: var(--paper); }
+.blk .r { font: 11.5px var(--mono); color: var(--muted); flex: 0 0 92px; padding-top: 2px; }
+.blk.cur { background: var(--accent-soft); border-left-color: var(--accent); }
+.res { display: grid; grid-template-columns: 34px 1fr; gap: 0 10px; width: 100%; text-align: left; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--rule); background: none; cursor: pointer; align-items: center; }
+.res:hover { background: var(--paper); }
+.res.cur { background: var(--accent-soft); }
+.res .rg { font: 22px/1 var(--glyph); text-align: center; grid-row: span 2; }
+.res .rn { font-size: 13px; overflow-wrap: anywhere; }
+.res .rm { font: 11px var(--mono); color: var(--muted); }
+.res .rm em { font-style: normal; font-family: var(--sans); }
+.resinfo { padding: 8px 12px; color: var(--muted); font-size: 13px; position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.more { display: block; margin: 10px auto; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); cursor: pointer; }
+
+main { overflow: auto; min-width: 0; padding: 16px 20px 32px; }
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.bar h2 { font: 600 26px var(--serif); margin: 0; }
+.bar .rng { font: 13px var(--mono); color: var(--muted); }
+.bar .sp { flex: 1; }
+.nav { display: flex; gap: 6px; align-items: center; }
+.nav button { padding: 5px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); cursor: pointer; }
+.nav button:disabled { opacity: .4; cursor: default; }
+.nav .pg { font-size: 13px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+.nav .pg input { width: 64px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); }
+
+table.grid { border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--rule); table-layout: fixed; width: 100%; max-width: 1100px; }
+.grid th { font: 600 12px var(--mono); color: var(--muted); background: var(--paper); padding: 4px; }
+.grid th.rowh { text-align: right; padding-right: 8px; width: 52px; border-right: 1px solid var(--rule); }
+.grid th.colh { border-bottom: 1px solid var(--rule); }
+.grid th.hl { color: var(--accent); }
+.grid td.c { height: 62px; padding: 3px 2px; text-align: center; vertical-align: middle; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); cursor: pointer; position: relative; }
+.grid td.c:last-child { border-right: 0; }
+.grid td.c:hover { outline: 2px solid var(--muted); outline-offset: -2px; z-index: 1; }
+.gl { font: 26px/32px var(--glyph); height: 32px; overflow: hidden; }
+.gl.ab { font: 600 10px/32px var(--mono); color: var(--muted); letter-spacing: -.02em; }
+.hx { font: 10.5px var(--mono); color: var(--muted); }
+td.gL { background: var(--gL); } td.gM { background: var(--gM); } td.gN { background: var(--gN); }
+td.gP { background: var(--gP); } td.gS { background: var(--gS); } td.gZ { background: var(--gZ); } td.gC { background: var(--gC); }
+td.un { background: repeating-linear-gradient(135deg, var(--panel) 0 5px, var(--hatch) 5px 6px); }
+td.un .hx { opacity: .55; }
+td.out { background: var(--paper); cursor: default; }
+td.sel, td.sel:hover { background: var(--accent); outline: 3px solid var(--accent); outline-offset: -1px; z-index: 2; }
+td.sel .gl, td.sel .hx { color: var(--accent-ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--rule); vertical-align: -2px; margin-right: 4px; }
+.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; max-width: 1100px; }
+
+#detail { margin-top: 22px; max-width: 1100px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; }
+#detail.empty { color: var(--muted); font-style: italic; }
+.dhead { display: flex; gap: 18px; align-items: flex-start; }
+.big { flex: 0 0 120px; height: 120px; border: 1px solid var(--rule); background: var(--paper); display: grid; place-items: center; font: 72px/1 var(--glyph); border-radius: 6px; }
+.big.ab { font: 600 22px var(--mono); color: var(--muted); }
+.dhead h3 { font: 600 20px var(--serif); margin: 0 0 4px; overflow-wrap: anywhere; }
+.dhead .cpl { font: 14px var(--mono); color: var(--accent); }
+.dhead .alias { font-size: 13px; color: var(--muted); }
+.dhead button.copy { margin-top: 8px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); cursor: pointer; }
+dl.props { display: grid; grid-template-columns: 170px 1fr; gap: 6px 14px; margin: 16px 0 0; }
+dl.props dt { color: var(--muted); font-size: 13px; }
+dl.props dd { margin: 0; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.cpl-link { text-decoration: none; border-bottom: 1px dotted var(--accent); margin-right: 8px; white-space: nowrap; }
+.cpl-link .gx { font: 17px var(--glyph); margin-right: 3px; }
+
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  .app { display: block; }
+  aside { max-height: 42vh; border-right: 0; border-bottom: 1px solid var(--rule); }
+  main { padding: 12px; overflow: visible; }
+  .grid th.rowh { width: 34px; padding: 0 3px 0 0; font-size: 10px; overflow: hidden; }
+  .hint { display: none; }
+  .grid td.c { height: 50px; }
+  .gl { font-size: 18px; line-height: 24px; height: 24px; }
+  .hx { font-size: 8.5px; }
+  .dhead { flex-direction: column; }
+  dl.props { grid-template-columns: 110px 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>ucode <small id="ver"></small></h1>
+  <div class="search" id="searchbox">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Search names: “grave”, “snowman”, “U+1F600”, or paste a character…" aria-label="Search Unicode characters">
+    <button class="clear" id="clear" title="Clear search" aria-label="Clear search">×</button>
+  </div>
+  <span class="hint">Press <b>/</b> to search · arrows move · PgUp/PgDn change page</span>
+  <span class="appver" id="appver" title="ucode version"></span>
+</header>
+
+<div class="app">
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-blocks" aria-selected="true">Blocks</button>
+      <button role="tab" id="tab-results" aria-selected="false">Results</button>
+    </div>
+    <div class="panel" id="panel-blocks">
+      <div class="blockfilter"><input id="bf" type="search" placeholder="Filter blocks…" aria-label="Filter blocks"></div>
+      <div id="blocklist"></div>
+    </div>
+    <div class="panel" id="panel-results" hidden></div>
+  </aside>
+
+  <main id="main">
+    <div class="bar">
+      <div>
+        <h2 id="btitle"></h2>
+        <div class="rng" id="brange"></div>
+      </div>
+      <div class="sp"></div>
+      <div class="nav">
+        <button id="prev" title="Previous page (PgUp)">‹ Prev</button>
+        <span class="pg" id="pg"></span>
+        <button id="next" title="Next page (PgDn)">Next ›</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--gL)"></i>Letter</span><span><i style="background:var(--gM)"></i>Mark</span>
+      <span><i style="background:var(--gN)"></i>Number</span><span><i style="background:var(--gP)"></i>Punctuation</span>
+      <span><i style="background:var(--gS)"></i>Symbol</span><span><i style="background:var(--gZ)"></i>Separator</span>
+      <span><i style="background:var(--gC)"></i>Control / format / private use</span>
+      <span><i style="background:repeating-linear-gradient(135deg,var(--panel) 0 3px,var(--hatch) 3px 4px)"></i>Unassigned / reserved</span>
+    </div>
+    <table class="grid" id="grid" aria-label="Code chart"></table>
+    <p class="note">Glyphs are drawn with the fonts installed on your system; an empty box means none of them covers that character. Combining marks are shown on a dotted circle.</p>
+    <section id="detail" class="empty">Select a character to see its properties.</section>
+  </main>
+</div>
+
+<script>
+/*__LIB__*/
+</script>
+<script>
+(function () {
+'use strict';
+const DATA = /*__DATA__*/null;
+const U = UCode;
+const db = U.createDB(DATA);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PLANES = { 0: 'Basic Multilingual Plane', 1: 'Supplementary Multilingual Plane', 2: 'Supplementary Ideographic Plane',
+  3: 'Tertiary Ideographic Plane', 14: 'Supplementary Special-purpose Plane', 15: 'Supplementary Private Use Area-A', 16: 'Supplementary Private Use Area-B' };
+const RESULT_CHUNK = 100;
+
+const state = { q: '', cp: null, bi: 0, page: 0 };
+let tab = 'blocks';
+let results = [], resultsFor = null, shown = RESULT_CHUNK;
+
+$('ver').textContent = 'Unicode ' + DATA.version;
+const APP_VERSION = /*__VERSION__*/"";
+$('appver').textContent = APP_VERSION ? (/^\d/.test(APP_VERSION) ? 'v' : '') + APP_VERSION : '';
+
+// ---------- routing (location.hash is the single source of truth) ----------
+function hashFor(s) {
+  const o = { q: s.q };
+  if (s.cp !== null && s.cp !== undefined) o.cp = s.cp;
+  else if (s.bi || s.page) { o.b = db.blocks[s.bi][2]; o.p = s.page; }
+  return U.formatHash(o);
+}
+function navigate(patch, replace) {
+  const next = Object.assign({}, state, patch);
+  const h = hashFor(next) || '#';
+  const cur = location.hash || '#';
+  if (h === cur) { applyHash(); return; }
+  if (replace) location.replace(h); else location.assign(h);
+}
+function nearestBlock(cp) {
+  const i = db.blocks.findIndex((b) => b[0] > cp);
+  return i < 0 ? db.blocks.length - 1 : i;
+}
+function applyHash() {
+  const s = U.parseHash(location.hash);
+  const prevQ = state.q;
+  state.q = s.q || '';
+  if (s.cp !== undefined) {
+    state.cp = s.cp;
+    let bi = db.blockIndexOf(s.cp);
+    if (bi < 0) bi = nearestBlock(s.cp);
+    state.bi = bi;
+    state.page = U.pageOfCp(db.blocks[bi], Math.min(Math.max(s.cp, db.blocks[bi][0]), db.blocks[bi][1]));
+  } else {
+    state.cp = null;
+    let bi = s.b ? db.blocks.findIndex((b) => b[2] === s.b) : 0;
+    if (bi < 0) bi = 0;
+    state.bi = bi;
+    state.page = Math.min(s.p || 0, U.pageCount(db.blocks[bi]) - 1);
+  }
+  if (state.q && state.q !== prevQ) tab = 'results';
+  if (!state.q) tab = 'blocks';
+  render();
+}
+
+// ---------- rendering ----------
+function gcClass(i) {
+  if (i.kind !== 'c' || i.gc === 'Cn') return 'un';
+  return 'g' + (i.gc[0] === 'C' ? 'C' : i.gc[0]);
+}
+function renderBar() {
+  const b = db.blocks[state.bi];
+  const n = U.pageCount(b);
+  $('btitle').textContent = b[2];
+  $('brange').textContent = U.cpLabel(b[0]) + '–' + U.cpLabel(b[1]) + ' · ' + (b[1] - b[0] + 1).toLocaleString() + ' code points';
+  $('pg').innerHTML = n > 1
+    ? 'Page <input id="pgin" type="number" min="1" max="' + n + '" value="' + (state.page + 1) + '" aria-label="Page number"> of ' + n
+    : '';
+  $('prev').disabled = !U.stepPage(db.blocks, state.bi, state.page, -1);
+  $('next').disabled = !U.stepPage(db.blocks, state.bi, state.page, +1);
+}
+function renderGrid() {
+  const b = db.blocks[state.bi];
+  const [s, e] = U.pageRange(b, state.page);
+  const selCol = state.cp !== null ? state.cp & 15 : -1;
+  const selRow = state.cp !== null ? state.cp >> 4 : -1;
+  const wide = e > 0xFFFF;
+  let h = '<thead><tr><th></th>';
+  for (let c = 0; c < 16; c++) h += '<th class="colh' + (c === selCol ? ' hl' : '') + '">' + c.toString(16).toUpperCase() + '</th>';
+  h += '</tr></thead><tbody>';
+  for (let r = s >> 4; r <= e >> 4; r++) {
+    h += '<tr><th class="rowh' + (r === selRow ? ' hl' : '') + '">' + U.hex(r, wide ? 4 : 3) + '</th>';
+    for (let c = 0; c < 16; c++) {
+      const cp = r * 16 + c;
+      if (cp < b[0] || cp > b[1]) { h += '<td class="c out"></td>'; continue; }
+      const i = db.info(cp);
+      const g = U.glyphFor(i);
+      const ab = g ? '' : (i.kind === 'c' && i.gc !== 'Cn' && i.gc !== 'Co' ? U.abbrevFor(i) : '');
+      const title = U.cpLabel(cp) + (i.name ? ' ' + i.name : i.kind === 'c' && i.gc === 'Co' ? ' (private use)' : ' (unassigned)');
+      h += '<td class="c ' + gcClass(i) + (cp === state.cp ? ' sel' : '') + '" data-cp="' + cp + '" title="' + esc(title) + '">' +
+        '<div class="gl' + (ab ? ' ab' : '') + '">' + esc(g || ab) + '</div><div class="hx">' + U.hex(cp, 4) + '</div></td>';
+    }
+    h += '</tr>';
+  }
+  $('grid').innerHTML = h + '</tbody>';
+  const sel = $('grid').querySelector('td.sel');
+  if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function cpLinks(list) {
+  return list.map((cp) => {
+    const i = db.info(cp);
+    const g = U.glyphFor(i);
+    return '<a class="cpl-link mono" href="#cp=' + U.hex(cp, 4) + '" data-cp="' + cp + '"><span class="gx">' + esc(g) + '</span>' + U.cpLabel(cp) + '</a>';
+  }).join('');
+}
+function renderDetail() {
+  const el = $('detail');
+  if (state.cp === null) {
+    el.className = 'empty';
+    el.textContent = 'Select a character to see its properties.';
+    document.title = db.blocks[state.bi][2] + ' — ucode';
+    return;
+  }
+  const cp = state.cp, i = db.info(cp);
+  el.className = '';
+  const g = U.glyphFor(i);
+  const ab = g ? '' : U.abbrevFor(i);
+  let title = i.name;
+  if (!title) {
+    title = i.kind === 'n' ? 'Noncharacter' : i.kind === 's' ? 'Surrogate' : i.gc === 'Co' ? 'Private use character' : i.gc === 'Cc' ? 'Control character' : 'Unassigned code point';
+  }
+  document.title = U.cpLabel(cp) + ' ' + title + ' — ucode';
+  const rows = [];
+  const row = (k, v) => { if (v !== '' && v !== null && v !== undefined) rows.push('<dt>' + k + '</dt><dd>' + v + '</dd>'); };
+  if (i.kind === 'c' && i.gc !== 'Cn') {
+    row('General category', esc(i.gc) + ' — ' + esc(U.GC_NAMES[i.gc] || ''));
+    row('Script', esc(i.sc) + (i.scx && i.scx !== i.sc ? ' <span class="mono">(extensions: ' + esc(i.scx) + ')</span>' : ''));
+    row('Age', i.age ? 'Unicode ' + esc(i.age) : '');
+    row('Bidi class', esc(i.bc) + (U.BIDI_NAMES[i.bc] ? ' — ' + esc(U.BIDI_NAMES[i.bc]) : '') + (i.flags.indexOf('M') >= 0 ? ' (mirrored)' : ''));
+    row('Combining class', i.ccc && i.ccc !== '0' ? esc(i.ccc) : '');
+    if (i.dm.length && !(i.dm.length === 1 && i.dm[0] === cp)) {
+      row('Decomposition', (U.DT_NAMES[i.dt] ? '<span class="mono">&lt;' + esc(i.dt) + '&gt;</span> ' : '') + cpLinks(i.dm));
+    }
+    if (i.uc.length) row('Uppercase', cpLinks(i.uc));
+    if (i.lc.length) row('Lowercase', cpLinks(i.lc));
+    if (i.tc.length && String(i.tc) !== String(i.uc)) row('Titlecase', cpLinks(i.tc));
+    if (i.nt && i.nt !== 'None') row('Numeric value', esc(i.nv) + ' <span class="mono">(' + esc(i.nt) + ')</span>');
+    row('East Asian width', i.ea ? esc(i.ea) + (U.EA_NAMES[i.ea] ? ' — ' + esc(U.EA_NAMES[i.ea]) : '') : '');
+    row('Emoji', i.flags.indexOf('E') >= 0 ? 'Yes' : '');
+    row('Unicode 1.0 name', esc(i.na1));
+  } else if (i.kind === 'c' && i.gc === 'Cn') {
+    row('Status', 'Unassigned');
+  } else {
+    row('Status', i.kind === 'n' ? 'Noncharacter — permanently reserved for internal use' : i.kind === 's' ? 'Surrogate code point (UTF-16 only; not a character)' : 'Reserved — not yet assigned');
+  }
+  const u8 = U.utf8Bytes(cp);
+  row('UTF-8', u8 ? '<span class="mono">' + u8.map((x) => U.hex(x, 2)).join(' ') + '</span>' : '');
+  row('UTF-16', '<span class="mono">' + U.utf16Units(cp).map((x) => U.hex(x, 4)).join(' ') + '</span>');
+  row('HTML', '<span class="mono">&amp;#x' + cp.toString(16).toUpperCase() + ';  &amp;#' + cp + ';</span>');
+  row('Block', i.blockIndex >= 0 ? '<a href="#b=' + encodeURIComponent(i.block) + '" data-bi="' + i.blockIndex + '">' + esc(i.block) + '</a>' : '<span class="mono">(no block)</span>');
+  const aliases = i.aliases.filter((a) => a[0] !== i.name);
+  const aliasHtml = aliases.length
+    ? '<div class="alias">Also: ' + aliases.map((a) => esc(a[0]) + ' <span class="mono">(' + esc(a[1]) + ')</span>').join(' · ') + '</div>' : '';
+  el.innerHTML =
+    '<div class="dhead"><div class="big' + (ab ? ' ab' : '') + '">' + esc(g || ab) + '</div><div>' +
+    '<div class="cpl">' + U.cpLabel(cp) + '</div><h3>' + esc(title) + '</h3>' + aliasHtml +
+    (g || i.kind === 'c' && i.gc !== 'Cn' && i.gc !== 'Co' ? '<button class="copy" data-copy="' + cp + '">Copy character</button>' : '') +
+    '</div></div><dl class="props">' + rows.join('') + '</dl>';
+}
+function renderBlockList() {
+  const f = $('bf').value.trim().toLowerCase();
+  let h = '', plane = -1;
+  db.blocks.forEach((b, i) => {
+    if (f && b[2].toLowerCase().indexOf(f) < 0 && U.hex(b[0], 4).toLowerCase().indexOf(f.replace(/^u\+/, '')) < 0) return;
+    const p = b[0] >> 16;
+    if (p !== plane) { plane = p; h += '<div class="plane">' + (PLANES[p] || 'Plane ' + p) + '</div>'; }
+    h += '<button class="blk" data-bi="' + i + '"><span class="r">' + U.hex(b[0], 4) + '–' + U.hex(b[1], 4) + '</span><span>' + esc(b[2]) + '</span></button>';
+  });
+  $('blocklist').innerHTML = h || '<div class="resinfo">No matching blocks.</div>';
+  markBlock();
+}
+function markBlock() {
+  const old = $('blocklist').querySelector('.blk.cur');
+  if (old) old.classList.remove('cur');
+  const cur = $('blocklist').querySelector('.blk[data-bi="' + state.bi + '"]');
+  if (cur) { cur.classList.add('cur'); reveal($('panel-blocks'), cur); }
+}
+function reveal(container, el) {
+  const c = container.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (r.top < c.top + 44) container.scrollTop += r.top - c.top - 60;
+  else if (r.bottom > c.bottom) container.scrollTop += r.bottom - c.bottom + 20;
+}
+function resultHtml(r, idx) {
+  const i = db.info(r.cp);
+  const g = U.glyphFor(i);
+  const rng = r.range ? U.cpLabel(r.range.first) + '–' + U.cpLabel(r.range.last) : U.cpLabel(r.cp);
+  const cur = !r.range && r.cp === state.cp ? ' cur' : '';
+  return '<button class="res' + cur + '" data-ri="' + idx + '"><span class="rg">' + esc(g) + '</span>' +
+    '<span class="rn">' + esc(r.name || (i.assigned ? '' : 'unassigned')) + '</span>' +
+    '<span class="rm">' + rng + ' · <em>' + esc(i.block || 'no block') + '</em></span></button>';
+}
+function renderResults() {
+  if (resultsFor !== state.q) {
+    results = db.search(state.q);
+    resultsFor = state.q;
+    shown = RESULT_CHUNK;
+  }
+  const p = $('panel-results');
+  if (!state.q) { p.innerHTML = '<div class="resinfo">Type in the search box to find characters by name, alias, or code point.</div>'; return; }
+  if (!results.length) { p.innerHTML = '<div class="resinfo">No characters match “' + esc(state.q) + '”.</div>'; return; }
+  let h = '<div class="resinfo">' + results.length.toLocaleString() + ' match' + (results.length === 1 ? '' : 'es') + '</div>';
+  for (let k = 0; k < Math.min(shown, results.length); k++) h += resultHtml(results[k], k);
+  if (shown < results.length) h += '<button class="more" id="more">Show more (' + (results.length - shown).toLocaleString() + ' left)</button>';
+  p.innerHTML = h;
+}
+function renderTabs() {
+  const hasQ = !!state.q;
+  $('tab-results').textContent = hasQ ? 'Results (' + results.length.toLocaleString() + ')' : 'Results';
+  $('tab-blocks').setAttribute('aria-selected', tab === 'blocks');
+  $('tab-results').setAttribute('aria-selected', tab === 'results');
+  $('panel-blocks').hidden = tab !== 'blocks';
+  $('panel-results').hidden = tab !== 'results';
+  $('searchbox').classList.toggle('has-q', hasQ);
+  const inp = $('q');
+  if (inp.value !== state.q && document.activeElement !== inp) inp.value = state.q;
+}
+function render() {
+  renderResults();
+  renderTabs();
+  renderBar();
+  renderGrid();
+  renderDetail();
+  markBlock();
+}
+
+// ---------- events ----------
+let debounce = null;
+$('q').addEventListener('input', () => {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => navigate({ q: $('q').value.trim() }, true), 120);
+});
+$('q').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    clearTimeout(debounce);
+    const q = $('q').value.trim();
+    const first = q ? db.search(q)[0] : null;
+    navigate(first ? { q, cp: first.cp } : { q });
+    e.preventDefault();
+  } else if (e.key === 'Escape') {
+    $('q').value = ''; navigate({ q: '' }, true); $('q').blur();
+  }
+});
+$('clear').addEventListener('click', () => { $('q').value = ''; navigate({ q: '' }, true); $('q').focus(); });
+$('bf').addEventListener('input', renderBlockList);
+$('tab-blocks').addEventListener('click', () => { tab = 'blocks'; renderTabs(); markBlock(); });
+$('tab-results').addEventListener('click', () => { tab = 'results'; renderTabs(); });
+
+function gotoBlock(bi, page) { navigate({ cp: null, bi, page: page || 0 }); }
+function step(dir) {
+  const t = U.stepPage(db.blocks, state.bi, state.page, dir);
+  if (t) gotoBlock(t.block, t.page);
+}
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(+1));
+$('pg').addEventListener('change', (e) => {
+  if (e.target.id !== 'pgin') return;
+  const n = U.pageCount(db.blocks[state.bi]);
+  const v = Math.min(n, Math.max(1, parseInt(e.target.value, 10) || 1));
+  gotoBlock(state.bi, v - 1);
+});
+$('grid').addEventListener('click', (e) => {
+  const td = e.target.closest('td[data-cp]');
+  if (td) navigate({ cp: +td.dataset.cp });
+});
+$('blocklist').addEventListener('click', (e) => {
+  const b = e.target.closest('.blk');
+  if (b) gotoBlock(+b.dataset.bi, 0);
+});
+$('panel-results').addEventListener('click', (e) => {
+  if (e.target.id === 'more') { shown += RESULT_CHUNK; renderResults(); return; }
+  const b = e.target.closest('.res');
+  if (b) navigate({ cp: results[+b.dataset.ri].cp });
+});
+$('detail').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-cp]');
+  if (a) { e.preventDefault(); navigate({ cp: +a.dataset.cp }); return; }
+  const bl = e.target.closest('a[data-bi]');
+  if (bl) { e.preventDefault(); gotoBlock(+bl.dataset.bi, 0); return; }
+  const c = e.target.closest('button[data-copy]');
+  if (c && navigator.clipboard) {
+    navigator.clipboard.writeText(String.fromCodePoint(+c.dataset.copy)).then(() => {
+      c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy character'; }, 1200);
+    }, () => {});
+  }
+});
+document.addEventListener('keydown', (e) => {
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '/') { e.preventDefault(); $('q').focus(); $('q').select(); return; }
+  if (e.key === 'PageDown') { e.preventDefault(); step(+1); return; }
+  if (e.key === 'PageUp') { e.preventDefault(); step(-1); return; }
+  const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -16, ArrowDown: 16 }[e.key];
+  if (d === undefined) return;
+  e.preventDefault();
+  const b = db.blocks[state.bi];
+  const [s, en] = U.pageRange(b, state.page);
+  const from = state.cp === null ? (d > 0 ? s - d : en - d) : state.cp;
+  let cp = from + d;
+  if (state.cp === null) cp = d > 0 ? s : en;
+  if (cp < b[0] || cp > b[1]) return;
+  navigate({ cp }, true);
+});
+window.addEventListener('hashchange', applyHash);
+
+renderBlockList();
+applyHash();
+window.__ucode = { state, db, navigate }; // handy for debugging / tests
+})();
+</script>
+</body>
+</html>

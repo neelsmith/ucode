@@ -1,4 +1,4 @@
-`ucode` web app and data resources for browsing and searching the Unicode standard
+`ucode` web app for browsing and searching the Unicode standard
 
 ## Overview
 
