@@ -35,9 +35,19 @@ node --test src/test/ui.test.js         # UI tests; needs `playwright` + a brows
 ```
 (Node ≥ 20. Pass a different XML location to the parser test with `UCD_XML=...`.)
 
+## Attribution
+A footer at the bottom of the main pane carries the Unicode copyright line from the data file ("© 2022 Unicode®, Inc.", trademark
+sentence) and links to the Unicode Terms of Use / copyright page. Keep it if the data set is updated (and update the year/version
+text in `src/template.html` to match the new file's header).
+
+## Versioning
+`node src/build.js` reads the first line of `version.txt` (repo root, owned by the user) and embeds it; the app shows it
+discreetly (`v0.1.0`) at the right end of the top bar. If the file is missing the build warns and shows no version.
+Rebuild after changing `version.txt`.
+
 ## Test status at end of session
-35/35 passing (22 unit incl. real-data checks: 327 blocks, no overlapping entries, 149,186 graphic+format characters;
-12 UI flows in Chromium).
+37/37 passing (22 unit incl. real-data checks: 327 blocks, no overlapping entries, 149,186 graphic+format characters;
+14 UI flows in Chromium).
 
 ## Decisions / things to know
 - Data is embedded as JSON; ranges (CJK ideographs, Hangul, PUA…) stay as ranges and names are generated on demand;

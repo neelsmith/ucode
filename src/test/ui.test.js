@@ -62,6 +62,13 @@ test('top bar shows the version from version.txt', { skip }, async () => {
   assert.equal((await page.textContent('#appver')).replace(/^v/, ''), v);
 });
 
+test('footer carries the Unicode copyright notice and terms link', { skip }, async () => {
+  const t = await page.textContent('#legal');
+  assert.match(t, /© 2022 Unicode®, Inc\./);
+  assert.match(t, /Version 15\.0\.0/);
+  assert.equal(await page.getAttribute('#legal a >> nth=0', 'href'), 'https://www.unicode.org/terms_of_use.html');
+});
+
 test('Next / Prev page through blocks', { skip }, async () => {
   await page.click('#next');
   await expectTitle('Latin-1 Supplement');

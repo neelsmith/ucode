@@ -97,6 +97,7 @@ td.sel .gl, td.sel .hx { color: var(--accent-ink); }
 .legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--rule); vertical-align: -2px; margin-right: 4px; }
 .note { font-size: 12px; color: var(--muted); margin: 6px 0 0; max-width: 1100px; }
 
+.legal { max-width: 1100px; margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
 #detail { margin-top: 22px; max-width: 1100px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; }
 #detail.empty { color: var(--muted); font-style: italic; }
 .dhead { display: flex; gap: 18px; align-items: flex-start; }
@@ -176,6 +177,12 @@ dl.props dd { margin: 0; overflow-wrap: anywhere; }
     <table class="grid" id="grid" aria-label="Code chart"></table>
     <p class="note">Glyphs are drawn with the fonts installed on your system; an empty box means none of them covers that character. Combining marks are shown on a dotted circle.</p>
     <section id="detail" class="empty">Select a character to see its properties.</section>
+    <footer class="legal" id="legal">
+      Character data: Unicode Character Database, Version <span id="legalver"></span>.
+      © 2022 Unicode®, Inc. Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the United States and other countries.
+      Used under the <a href="https://www.unicode.org/terms_of_use.html" target="_blank" rel="noopener">Unicode Terms of Use</a>
+      (see also <a href="https://www.unicode.org/copyright.html" target="_blank" rel="noopener">unicode.org/copyright.html</a>).
+    </footer>
   </main>
 </div>
 
@@ -199,6 +206,7 @@ let tab = 'blocks';
 let results = [], resultsFor = null, shown = RESULT_CHUNK;
 
 $('ver').textContent = 'Unicode ' + DATA.version;
+$('legalver').textContent = DATA.version;
 const APP_VERSION = /*__VERSION__*/"";
 $('appver').textContent = APP_VERSION ? (/^\d/.test(APP_VERSION) ? 'v' : '') + APP_VERSION : '';
 
