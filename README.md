@@ -7,5 +7,6 @@
 - See [documentation](https://neelsmith.github.io/ucode/)
 - See [release notes](https://github.com/neelsmith/ucode/blob/main/releases.md)
 
+## Sample screen
 
-![Greek and Coptic block selected.](./imgs/greek-coptic.png)
+[![Display of "Basic Latin" block.](./quarto/images/basic-display.png)](https://neelsmith.github.io/ucode/ucode.html)
