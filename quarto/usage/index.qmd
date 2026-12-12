@@ -1,0 +1,48 @@
+---
+title: "How to use `ucode`"
+---
+
+
+
+
+## Search for characters
+
+Use the search box in the title bar to search the text of the Unicode name for a code point, or directly enter a character or the hexadecimal value of its code point. The version of the Unicode database is listed at the left edge of the title bar; the current app version is listed at the right.
+
+
+![Title bar including search box.](../images/searchbar.png)
+
+**Example**: Searching for "Lycian BH", "𐊃" or "10283" all result in finding the same single code point.
+
+![Search for "Lycian BH"](../images/lycian-search.png)
+
+
+
+## See details about a code point
+
+
+From any table displaying a code block, select an individual code point to see more detailed information.  
+
+
+
+![Display of full details about a code point.](../images/charinfo.png)
+
+
+
+
+## Choose code blocks
+
+You can scroll through and select a Unicode block from the list of code blocks on the left. 
+Characters are color coded by Unicode category. 
+
+
+![Display of a selected code block: "Basic Latin".](../images/basic-latin.png)
+
+You can also use search the labels for blocks using the "Filter blocks" search box.
+
+
+![Three blocks match a search for "cuneiform"](../images/cuneiform.png)
+
+
+
+

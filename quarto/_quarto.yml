@@ -29,8 +29,11 @@ website:
     background: primary
     search: true
     left:
-      - text: "Home" 
-        file: index.qmd
+      - text: "Running `ucode`" 
+        file: usage/index.qmd    
+      - text: "Using `ucode`" 
+        file: usage/index.qmd
+
       
     right:
       - icon: person-circle

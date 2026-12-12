@@ -1,0 +1,11 @@
+---
+title: "How to run `ucode`"
+---
+
+## Use the online version
+
+The current version is always available from the project's github pages site at [https://github.com/neelsmith/ucode/ucode.html](https://github.com/neelsmith/ucode/ucode.html).
+
+## Run from a local file
+
+`ucode.html` is a completely self-contained app. Download or clone a copy of [the project's github repository](https://github.com/neelsmith/ucode), and open `ucode.html` in a web browser.

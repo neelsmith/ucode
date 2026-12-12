@@ -8,43 +8,12 @@ title: "`ucode`"
 
 
 - search for individual characters
-- get detailed information for an code points
 - browse tables of characters for a code block
+- get detailed information for individual code points
 
 
 
-## Search for characters
+## More information
 
-Use the search box in the title bar to search names of characters, or directly enter a character or its code point value in hexadecimal notation.
-
-
-![Search bar](./images/searchbar.png)
-
-Searching for "Lycian BH", "𐊃" or "10283" all result in finding the same single code point.
-
-![Lycian BH](./images/lycian-search.png)
-
-
-
-## Detailed information for individual code points
-
-
-From any table display, select an individual code point for more detailed information.  
-
-
-
-![Code point info](./images/charinfo.png)
-
-
-
-
-## Choose code blocks
-
-- search block label ("Filter blocks")
-- select from list
-
-
-![Selecting a code block](./images/basic-latin.png)
-
-
-Characters are color coded by Unicode category.
+- how to [run `ucode`](./run/index.qmd)
+- how to [use `ucode`](./usage/index.qmd)
