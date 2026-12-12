@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "run/index.html",
+    "href": "run/index.html",
+    "title": "How to run ucode",
+    "section": "",
+    "text": "The current version is always available from the project’s github pages site at https://github.com/neelsmith/ucode/ucode.html."
+  },
+  {
+    "objectID": "run/index.html#use-the-online-version",
+    "href": "run/index.html#use-the-online-version",
+    "title": "How to run ucode",
+    "section": "",
+    "text": "The current version is always available from the project’s github pages site at https://github.com/neelsmith/ucode/ucode.html."
+  },
+  {
+    "objectID": "run/index.html#run-from-a-local-file",
+    "href": "run/index.html#run-from-a-local-file",
+    "title": "How to run ucode",
+    "section": "Run from a local file",
+    "text": "Run from a local file\nucode.html is a completely self-contained app. Download or clone a copy of the project’s github repository, and open ucode.html in a web browser."
+  },
+  {
+    "objectID": "usage/index.html",
+    "href": "usage/index.html",
+    "title": "How to use ucode",
+    "section": "",
+    "text": "Use the search box in the title bar to search the text of the Unicode name for a code point, or directly enter a character or the hexadecimal value of its code point. The version of the Unicode database is listed at the left edge of the title bar; the current app version is listed at the right.\n\n\n\nTitle bar including search box.\n\n\nExample: Searching for “Lycian BH”, “𐊃” or “10283” all result in finding the same single code point.\n\n\n\nSearch for “Lycian BH”"
+  },
+  {
+    "objectID": "usage/index.html#search-for-characters",
+    "href": "usage/index.html#search-for-characters",
+    "title": "How to use ucode",
+    "section": "",
+    "text": "Use the search box in the title bar to search the text of the Unicode name for a code point, or directly enter a character or the hexadecimal value of its code point. The version of the Unicode database is listed at the left edge of the title bar; the current app version is listed at the right.\n\n\n\nTitle bar including search box.\n\n\nExample: Searching for “Lycian BH”, “𐊃” or “10283” all result in finding the same single code point.\n\n\n\nSearch for “Lycian BH”"
+  },
+  {
+    "objectID": "usage/index.html#see-details-about-a-code-point",
+    "href": "usage/index.html#see-details-about-a-code-point",
+    "title": "How to use ucode",
+    "section": "See details about a code point",
+    "text": "See details about a code point\nFrom any table displaying a code block, select an individual code point to see more detailed information.\n\n\n\nDisplay of full details about a code point."
+  },
+  {
+    "objectID": "usage/index.html#choose-code-blocks",
+    "href": "usage/index.html#choose-code-blocks",
+    "title": "How to use ucode",
+    "section": "Choose code blocks",
+    "text": "Choose code blocks\nYou can scroll through and select a Unicode block from the list of code blocks on the left. Characters are color coded by Unicode category.\n\n\n\nDisplay of a selected code block: “Basic Latin”.\n\n\nYou can also use search the labels for blocks using the “Filter blocks” search box.\n\n\n\nThree blocks match a search for “cuneiform”"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "ucode",
+    "section": "",
+    "text": "ucode.html lets you browse and query the Unicode 15.0.0 codepoint database. You can:\n\nsearch for individual characters\nbrowse tables of characters for a code block\nget detailed information for individual code points"
+  },
+  {
+    "objectID": "index.html#overview",
+    "href": "index.html#overview",
+    "title": "ucode",
+    "section": "",
+    "text": "ucode.html lets you browse and query the Unicode 15.0.0 codepoint database. You can:\n\nsearch for individual characters\nbrowse tables of characters for a code block\nget detailed information for individual code points"
+  },
+  {
+    "objectID": "index.html#more-information",
+    "href": "index.html#more-information",
+    "title": "ucode",
+    "section": "More information",
+    "text": "More information\n\nhow to run ucode\nhow to use ucode"
+  }
+]

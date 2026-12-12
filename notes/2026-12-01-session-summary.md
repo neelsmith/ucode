@@ -40,14 +40,23 @@ A footer at the bottom of the main pane carries the Unicode copyright line from 
 sentence) and links to the Unicode Terms of Use / copyright page. Keep it if the data set is updated (and update the year/version
 text in `src/template.html` to match the new file's header).
 
+## App icon
+`ucode.html` has a favicon and iOS touch icon: a gold magnifying glass inspecting the blue "UNi" tile from Unicode's logo
+(`New_Unicode_logo.png`; only the tile is used, the wordmark is unreadable at icon size). The magnifier is drawn in code:
+`src/make-icons.py` (Pillow, dev-only) composites it over `src/icons/source.png` and writes `icon-1024.png` + `icon-512.png` (square masters, for a project web site),
+`icon-180.png` and `icon-32.png`; `--plain` produces the bare tile instead. `build.js` inlines the 32 and 180 px PNGs as
+`data:` URIs so the app stays a single file, and omits an icon with a warning if its PNG is missing.
+Note: the logo is Unicode's own mark (see the footer's trademark notice); check Unicode's logo-usage guidance before a
+public release.
+
 ## Versioning
 `node src/build.js` reads the first line of `version.txt` (repo root, owned by the user) and embeds it; the app shows it
 discreetly (`v0.1.0`) at the right end of the top bar. If the file is missing the build warns and shows no version.
 Rebuild after changing `version.txt`.
 
 ## Test status at end of session
-37/37 passing (22 unit incl. real-data checks: 327 blocks, no overlapping entries, 149,186 graphic+format characters;
-14 UI flows in Chromium).
+38/38 passing (22 unit incl. real-data checks: 327 blocks, no overlapping entries, 149,186 graphic+format characters;
+15 UI flows in Chromium).
 
 ## Decisions / things to know
 - Data is embedded as JSON; ranges (CJK ideographs, Hangul, PUA…) stay as ranges and names are generated on demand;

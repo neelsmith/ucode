@@ -4,7 +4,7 @@
  * Build the single-file app:  node src/build.js [path/to/ucd.*.grouped.xml] [out.html]
  *
  * Reads the UCD XML, extracts the compact data set, and inlines it together with
- * src/lib.js into src/template.html -> ucode.html in the repository root (default).
+ * src/lib.js and the icons in src/icons/ into src/template.html -> ucode.html in the repository root (default).
  * The result has no external dependencies and runs from file://.
  */
 const fs = require('fs');
@@ -20,13 +20,24 @@ let version = '';
 try { version = fs.readFileSync(path.join(root, 'version.txt'), 'utf8').split(/\r?\n/)[0].trim(); }
 catch (e) { console.warn('warning: version.txt not found; no version will be shown'); }
 
+// Icons: src/icons/icon-32.png (favicon) and icon-180.png (touch icon), inlined as data: URIs (see make-icons.py).
+function iconURI(name) {
+  try { return 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'icons', name)).toString('base64'); }
+  catch (e) { console.warn(`warning: src/icons/${name} not found; omitting that icon`); return null; }
+}
+const icon32 = iconURI('icon-32.png');
+const icon180 = iconURI('icon-180.png');
+
 const xml = fs.readFileSync(xmlPath, 'utf8');
 const data = parseUCD(xml);
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const lib = fs.readFileSync(path.join(__dirname, 'lib.js'), 'utf8');
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 
-const html = tpl
+const withIcons = (t, token, uri) =>
+  uri ? t.split(token).join(uri) : t.replace(new RegExp('<(?:link|img)[^>]*' + token + '[^>]*>\\n?', 'g'), '');
+
+const html = withIcons(withIcons(tpl, '__ICON32__', icon32), '__ICON180__', icon180)
   .replace('/*__LIB__*/', () => lib)
   .replace('/*__DATA__*/null', () => json)
   .replace('/*__VERSION__*/""', () => JSON.stringify(version).replace(/</g, '\\u003c'));
