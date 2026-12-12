@@ -69,6 +69,32 @@ test('footer carries the Unicode copyright notice and terms link', { skip }, asy
   assert.equal(await page.getAttribute('#legal a >> nth=0', 'href'), 'https://www.unicode.org/terms_of_use.html');
 });
 
+test('app icon is embedded (favicon + touch icon) and decodes as an image', { skip }, async () => {
+  const href = await page.getAttribute('link[rel="icon"]', 'href');
+  assert.match(href, /^data:image\/png;base64,/);
+  assert.match(await page.getAttribute('link[rel="apple-touch-icon"]', 'href'), /^data:image\/png;base64,/);
+  const dims = await page.evaluate((h) => new Promise((res, rej) => {
+    const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = rej; i.src = h;
+  }), href);
+  assert.deepEqual(dims, [32, 32]);
+  assert.equal(await page.locator('[href="__ICON32__"], [href="__ICON180__"], [src="__ICON180__"]').count(), 0, 'no unreplaced placeholders');
+});
+
+test('header shows the icon just left of the "ucode" title', { skip }, async () => {
+  const logo = page.locator('header.top h1 img.logo');
+  assert.equal(await logo.count(), 1);
+  assert.match(await logo.getAttribute('src'), /^data:image\/png;base64,/);
+  assert.ok(await logo.evaluate((i) => i.complete && i.naturalWidth > 0), 'image decodes');
+  const lb = await logo.boundingBox();
+  const tb = await page.locator('header.top h1').evaluate((h) => {
+    const r = document.createRange(); r.setStart(h.childNodes[1], 0); r.setEnd(h.childNodes[1], 5); // the text "ucode"
+    const b = r.getBoundingClientRect(); return { x: b.x, y: b.y, h: b.height, text: r.toString() };
+  });
+  assert.equal(tb.text, 'ucode');
+  assert.ok(lb.x + lb.width <= tb.x + 1, 'icon is left of the title text');
+  assert.ok(Math.abs((lb.y + lb.height / 2) - (tb.y + tb.h / 2)) < 6, 'vertically centred with the title');
+});
+
 test('Next / Prev page through blocks', { skip }, async () => {
   await page.click('#next');
   await expectTitle('Latin-1 Supplement');

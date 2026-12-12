@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ucode — Unicode code charts</title>
+<link rel="icon" type="image/png" sizes="32x32" href="__ICON32__">
+<link rel="apple-touch-icon" sizes="180x180" href="__ICON180__">
 <style>
 :root {
   --paper: #f8f5ee; --panel: #fffdf8; --ink: #1f1d18; --muted: #6f6a5d; --rule: #d9d3c3;
@@ -30,7 +32,8 @@ button, input { font: inherit; color: inherit; }
 a { color: var(--accent); }
 
 header.top { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--panel); flex-wrap: wrap; }
-header.top h1 { font: 600 22px var(--serif); margin: 0; letter-spacing: .01em; }
+header.top h1 { font: 600 22px var(--serif); margin: 0; letter-spacing: .01em; display: flex; align-items: center; gap: 9px; }
+header.top h1 .logo { width: 30px; height: 30px; flex: none; }
 header.top h1 small { font: 12px var(--mono); color: var(--muted); margin-left: 8px; letter-spacing: 0; }
 .search { flex: 1 1 320px; display: flex; max-width: 640px; position: relative; }
 .search input { width: 100%; padding: 8px 34px 8px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
@@ -131,7 +134,7 @@ dl.props dd { margin: 0; overflow-wrap: anywhere; }
 </head>
 <body>
 <header class="top">
-  <h1>ucode <small id="ver"></small></h1>
+  <h1><img class="logo" src="__ICON180__" alt="" width="30" height="30">ucode <small id="ver"></small></h1>
   <div class="search" id="searchbox">
     <input id="q" type="search" autocomplete="off" spellcheck="false"
            placeholder="Search names: “grave”, “snowman”, “U+1F600”, or paste a character…" aria-label="Search Unicode characters">

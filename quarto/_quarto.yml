@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: quarto_build
+
+version: "1.1.0"
+metadata:
+  date: today
+  
+execute:
+  freeze: auto
+date: last-modified  
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    toc: true
+
+website:
+  title: "ucode"
+  favicon: images/icon-1024.png  
+  page-footer:
+    center: "`ucode` release **{{< meta version >}}**, website last updated {{< meta date >}}"
+
+  navbar:
+    logo: images/icon-1024.png
+    logo-alt: "ucode app logo" 
+    background: primary
+    search: true
+    left:
+      - text: "Home" 
+        file: index.qmd
+      
+    right:
+      - icon: person-circle
+        menu:
+          - text: "ucode on github"
+            href: https://github.com/neelsmith/ucode
+          - text: "Neel Smith"
+            href: https://neelsmith.github.io/
+        aria-label: Home 
+  
